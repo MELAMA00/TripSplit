@@ -52,8 +52,18 @@ function normalizeAuthError(error: unknown): string {
         return 'Password is too weak.'
       case 'auth/popup-closed-by-user':
         return 'Google sign-in was cancelled.'
+      case 'auth/unauthorized-domain':
+        return 'This domain is not authorized in Firebase Auth. Add your Netlify domain in Firebase Console > Authentication > Settings > Authorized domains.'
+      case 'auth/operation-not-allowed':
+        return 'This sign-in method is disabled in Firebase Auth. Enable it in Firebase Console > Authentication > Sign-in method.'
+      case 'auth/network-request-failed':
+        return 'Network request failed. Check your internet connection and browser privacy settings.'
+      case 'auth/too-many-requests':
+        return 'Too many attempts. Please wait and try again.'
+      case 'auth/invalid-api-key':
+        return 'Firebase API key is invalid for this project configuration.'
       default:
-        return 'Authentication failed. Please try again.'
+        return `Authentication failed (${code}).`
     }
   }
 
